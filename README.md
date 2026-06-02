@@ -112,4 +112,18 @@ No video key? You still get a full parallax world from stills + procedural parti
 
 ---
 
+## ✨ v2 — the polish pass
+
+The template now ships everything that made EMBERWING awwwards-grade:
+- **Mobile hamburger nav** + full-screen overlay (desktop untouched)
+- **Click-to-play video chapters** — a hub card opens a full-screen cinematic, and **previews its video on hover**
+- **Brand-logo slot** on the intro (fades out on enter)
+- Cursor-tracked **specular glint** on the centerpiece, cinematic grade, editorial type with a kinetic shimmer
+
+See the **Polish playbook** in [`SKILL.md`](SKILL.md) for the video-loop rules (find one clean cycle, prefer a plain hard loop over a crossfade), the **kie.ai face route**, putting a real person in the world, and **Netlify deploy** steps.
+
+🔥 **Live example:** EMBERWING is deployed at **https://emberwing-guyaga.netlify.app**
+
+---
+
 *Course bonus for 10 Days 10 Skills. Built by Guy Aga.*

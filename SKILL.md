@@ -144,6 +144,23 @@ Serve locally with `python -m http.server` so the capture and the user can both 
 
 ---
 
+## Polish playbook — what makes it *perfect* (learned from EMBERWING)
+
+The base flow gets you a world. These details get you an awwwards-grade one. They're all baked into `templates/world.html`:
+
+- **Mobile nav.** The immersive scroll works on phones, but a desktop nav bar (logo + 6 spaced links) does not — it cramps/collides. Ship a **hamburger + full-screen overlay**, mobile-only via `@media (max-width:780px)` (hide the link groups, show the toggle). Desktop untouched.
+- **Click-to-play video chapters.** A hub card can open a full-screen **image OR video** — add `vid:'…mp4'` to a chapter in CONFIG and it plays full-screen on click and **previews on hover**. This is how you put a real cinematic (or a person) behind each chapter.
+- **Brand logo slot.** Drop the client's logo in `#intro .brandlogo` — it sits on the opening frame and fades out with the intro when they enter. White-on-dark logos read best.
+- **Loop rules for video backgrounds (the thing that bites you):**
+  1. **Find one complete cycle with video analysis.** Point `scripts/analyze.py` (or a Gemini call) at the raw clip and ask for the exact in/out timestamps of a single cycle that starts and ends in the *same calm/steady state* (e.g. "breath: calm→roar→calm, cut at 9.0s"). Don't eyeball it.
+  2. **Prefer a plain hard loop** (`<video loop>`) when those endpoints match — a crossfade blends two different frames and produces a soft **ghost/pulse** that reads as "broken".
+  3. Only crossfade when endpoints *don't* match, and keep it short. Trim to the cycle; never include an unfinished action.
+  4. **Cache-bust the src** (`?v=N`) whenever you re-export the *same filename* — otherwise the browser keeps serving the stale cut and it looks like nothing changed.
+- **Faces in video.** Seedance's input filter rejects photoreal human faces on Runware → route to **kie.ai** (`--backend kie`, the face path). Keep incidental heroes as silhouettes; use real faces only where intended.
+- **Put a real person in the world.** Composite their photo into a scene with **GPT Image 2 edit** (keep likeness: "keep his EXACT face…"), then animate via kie.ai and wire it as a `vid:` chapter. (Flag to the user that this publishes their likeness.)
+- **Deploy (Netlify).** Build a **pruned folder** — `index.html` + only the assets the page references — never the whole working dir. Create the site once (`netlify sites:create --name X --account-slug Y`), then `netlify deploy --prod --dir=<folder> --site <id>`. Verify the live URL + a couple of asset URLs return 200.
+- **Never commit keys.** `.env` is gitignored; `.env.example` ships placeholders only; scripts read from `os.environ`. Audit before pushing.
+
 ## The loop in one line
 
 **Refine → structure → generate scenes → split layers → build → animate → score → fix → re-score → ship.**
