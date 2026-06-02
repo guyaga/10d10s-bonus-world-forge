@@ -1,0 +1,11 @@
+# Core
+playwright>=1.45        # QA capture (then: playwright install chromium)
+google-genai>=0.3        # the Gemini jury score (analyze.py)
+
+# Video animation (install what matches your backend)
+fal-client>=0.4          # Kling / Hailuo / Luma via fal.ai (animate.py --backend fal)
+# Seedance via Runware needs no extra package (animate.py calls it directly), or use the
+# seedance-make-video skill if installed.
+
+# GPT Image 2 runs through the Codex CLI (image_gen.py) — no pip package needed here.
+# ffmpeg + ffprobe must be on your PATH (make_loop.py, capture.py).

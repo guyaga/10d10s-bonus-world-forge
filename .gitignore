@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+# QA capture scratch
+wf_frames_*/
+frames_*/
+motion*.mp4
+# your generated working assets (commit deliberately, not by accident)
+/assets/
+*_raw.png
