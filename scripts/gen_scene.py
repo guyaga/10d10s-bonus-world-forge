@@ -1,51 +1,30 @@
 #!/usr/bin/env python3
 """
-gen_scene.py — generate wide 16:9 master scenes with GPT Image 2 via the Codex CLI.
+gen_scene.py - generate wide 16:9 master scenes, three at a time.
 
-GPT Image 2 honors EXACT sizes only through the Codex CLI image_gen.py (with --no-augment),
-not the built-in image tool. This wraps it.
+Engines: GPT Image 2.5 (OPENAI_API_KEY) or Nano Banana 3 (GEMINI_API_KEY). See images.py.
 
 Usage:
-  # single scene
+  python gen_scene.py --manifest scenes.json                       # recommended
   python gen_scene.py --out approach.png --prompt "ACT 1 ..." [--style "..."] [--size 2048x1152]
-
-  # batch from a manifest (recommended)
-  python gen_scene.py --manifest scenes.json
+  python gen_scene.py --manifest scenes.json --engine nb3          # Nano Banana 3
+  python gen_scene.py --manifest scenes.json --draft               # cheap test: 1536x864, low quality (Flare on OpenAI)
 
 scenes.json:
 {
   "size": "2048x1152",
   "quality": "high",
   "out_dir": "assets",
-  "style": "Cinematic concept-art master scene, epic dark fantasy, painterly photorealistic, wide 16:9, no text. STRICT ember palette: obsidian #0a0706, molten #ff4a1c, ember gold #ffb347. Clear separable foreground/midground/background depth layers for parallax.",
+  "style": "Cinematic concept-art master scene ... STRICT ember palette ... separable foreground/midground/background depth layers.",
   "scenes": [
-    {"name": "approach.png", "prompt": "ACT 1 - THE ASCENT: a tiny hooded figure on a cliff, a colossal volcanic caldera and a glowing lair-mouth..."},
-    {"name": "eye.png",      "prompt": "EXTREME CLOSE-UP of a colossal dragon EYE, molten iris, vertical slit pupil dead center, obsidian scales..."}
+    {"name": "approach.png", "prompt": "ACT 1 - THE ASCENT: a tiny hooded figure on a cliff ..."},
+    {"name": "eye.png",      "prompt": "EXTREME CLOSE-UP of a colossal dragon EYE ..."}
   ]
 }
-
-Set CODEX_IMAGE_GEN to your Codex image_gen.py path, or edit the default below.
-Needs OPENAI_API_KEY (Codex handles auth) and a verified OpenAI org for gpt-image-2.
 """
-import argparse, json, os, subprocess, sys
-
-DEFAULT_IMAGE_GEN = os.environ.get(
-    "CODEX_IMAGE_GEN",
-    os.path.expanduser(r"~/.codex/skills/.system/imagegen/scripts/image_gen.py"),
-)
-
-def generate(image_gen, out, prompt, size, quality):
-    print(f"=== {os.path.basename(out)} ===", flush=True)
-    os.makedirs(os.path.dirname(os.path.abspath(out)) or ".", exist_ok=True)
-    r = subprocess.run(
-        ["python", image_gen, "generate", "--model", "gpt-image-2",
-         "--size", size, "--quality", quality, "--no-augment",
-         "--prompt", prompt, "--out", out, "--force"],
-        capture_output=True, text=True,
-    )
-    tail = ((r.stdout or "")[-200:] + (r.stderr or "")[-200:]).strip()
-    print(tail, flush=True)
-    return r.returncode == 0
+import argparse, json, os, sys
+from concurrent.futures import ThreadPoolExecutor
+from images import maker
 
 def main():
     ap = argparse.ArgumentParser()
@@ -55,28 +34,28 @@ def main():
     ap.add_argument("--style", default="")
     ap.add_argument("--size", default="2048x1152")
     ap.add_argument("--quality", default="high")
-    ap.add_argument("--image-gen", default=DEFAULT_IMAGE_GEN)
+    ap.add_argument("--engine", choices=["auto", "openai", "nb3"])
+    ap.add_argument("--draft", action="store_true", help="1536x864, low quality, Flare on OpenAI: for testing the flow cheaply")
     a = ap.parse_args()
-
-    if not os.path.exists(a.image_gen):
-        sys.exit(f"Codex image_gen.py not found at {a.image_gen}. Set --image-gen or $CODEX_IMAGE_GEN.")
+    if a.draft:
+        os.environ.setdefault("IMAGE_MODEL", "gpt-image-2.5-flare")
+    make = maker(a.engine)
 
     if a.manifest:
-        m = json.load(open(a.manifest, encoding="utf-8"))
-        out_dir = m.get("out_dir", "assets")
-        style = m.get("style", "")
-        size = m.get("size", a.size)
-        quality = m.get("quality", a.quality)
-        ok = 0
-        for s in m["scenes"]:
-            out = os.path.join(out_dir, s["name"])
-            if generate(a.image_gen, out, (style + " " + s["prompt"]).strip(), size, quality):
-                ok += 1
-        print(f"DONE {ok}/{len(m['scenes'])} scenes", flush=True)
-    else:
-        if not (a.out and a.prompt):
-            sys.exit("Provide --manifest, or both --out and --prompt.")
-        generate(a.image_gen, a.out, (a.style + " " + a.prompt).strip(), a.size, a.quality)
+        with open(a.manifest, encoding="utf-8") as f:
+            m = json.load(f)
+        out_dir, style = m.get("out_dir", "assets"), m.get("style", "")
+        size, quality = m.get("size", a.size), m.get("quality", a.quality)
+        if a.draft:
+            size, quality = "1536x864", "low"
+        with ThreadPoolExecutor(3) as pool:
+            done = list(pool.map(lambda s: make((style + " " + s["prompt"]).strip(), os.path.join(out_dir, s["name"]), size, quality), m["scenes"]))
+        print(f"DONE {sum(done)}/{len(done)} scenes", flush=True)
+        sys.exit(0 if all(done) else 1)
+    if not (a.out and a.prompt):
+        sys.exit("Provide --manifest, or both --out and --prompt.")
+    size, quality = ("1536x864", "low") if a.draft else (a.size, a.quality)
+    sys.exit(0 if make((a.style + " " + a.prompt).strip(), a.out, size, quality) else 1)
 
 if __name__ == "__main__":
     main()

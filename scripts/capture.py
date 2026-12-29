@@ -43,7 +43,9 @@ def main():
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
             "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"])
         pg = b.new_page(viewport={"width": a.width, "height": a.height}, device_scale_factor=1)
-        pg.goto(a.url, wait_until="load")
+        resp = pg.goto(a.url, wait_until="load")
+        if resp is not None and resp.status >= 400:
+            sys.exit(f"{a.url} answered {resp.status}. Start the server in the folder that holds the page: python -m http.server 8000 --directory <folder>")
         pg.wait_for_timeout(a.settle_ms)
         pg.evaluate("window.__enter && window.__enter()")
         pg.wait_for_timeout(500)

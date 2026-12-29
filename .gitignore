@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 __pycache__/
 *.pyc
 node_modules/
@@ -6,6 +8,8 @@ node_modules/
 wf_frames_*/
 frames_*/
 motion*.mp4
-# your generated working assets (commit deliberately, not by accident)
+# your generated working assets and clips (commit deliberately, not by accident)
 /assets/
+/clips/
+jobs.json
 *_raw.png

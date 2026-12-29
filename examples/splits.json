@@ -1,27 +1,20 @@
 {
   "size": "2048x1152",
   "jobs": [
-    {"image": "assets/approach.png", "type": "keep",
-     "prompt": "Keep ONLY the dark foreground rocky cliff edge and the small silhouetted hooded figure along the bottom and lower-left, exactly as they are. Replace everything else with a flat solid magenta fill.",
-     "out": "assets/approach_fg.png"},
-    {"image": "assets/approach.png", "type": "keep",
-     "prompt": "Keep ONLY the bright glowing molten lair-mouth / cave opening and its fiery glow at the center, exactly as it is. Replace everything else with a flat solid magenta fill.",
-     "out": "assets/approach_portal.png"},
-    {"image": "assets/approach.png", "type": "rebuild",
-     "prompt": "Remove the foreground cliff and figure, and dim the central glowing lair-mouth to a plain dark cave. Reconstruct one continuous wide volcanic landscape of jagged peaks and an ember-orange dusk sky filling the whole frame, ember palette, no foreground rocks, no magenta."},
+    {"image": "assets/approach.png", "type": "layers",
+     "prompt": "Decompose this scene into 3 layers: (1) the clean, fully inpainted volcanic landscape and ember-orange dusk sky, with the foreground cliff, the figure and the glowing lair-mouth removed and filled in as a plain dark cave; (2) ONLY the bright glowing molten lair-mouth and its fiery glow; (3) ONLY the dark foreground rocky cliff edge together with the small silhouetted hooded figure.",
+     "out": "assets/approach"},
 
     {"image": "assets/eye.png", "type": "keep",
-     "prompt": "Keep ONLY the central glowing molten iris and its black slit pupil, exactly as they are. Replace everything else with a flat solid magenta fill.",
+     "prompt": "Keep ONLY the central glowing molten iris and its black slit pupil, exactly as they are.",
      "out": "assets/eye_iris.png"},
     {"image": "assets/eye.png", "type": "rebuild",
-     "prompt": "Dim and darken the central glowing iris into a dark recessed empty eye socket. Keep and reconstruct the surrounding overlapping obsidian-black dragon scales and heavy scaled brow filling the frame, ember palette, no bright iris glow, no magenta.",
+     "prompt": "Dim and darken the central glowing iris into a dark recessed empty eye socket. Keep and reconstruct the surrounding overlapping obsidian-black dragon scales and heavy scaled brow filling the frame, ember palette, no bright iris glow.",
      "out": "assets/eye_bg.png"},
 
-    {"image": "assets/reveal.png", "type": "keep",
-     "prompt": "Keep ONLY the dark foreground lava rock and the small silhouetted hooded figure along the bottom, exactly as they are. Replace everything else with a flat solid magenta fill.",
-     "out": "assets/reveal_fg.png"},
-    {"image": "assets/reveal.png", "type": "rebuild",
-     "prompt": "Remove the small foreground figure and foreground rock. Reconstruct one continuous vast volcanic lair cathedral with the colossal ember dragon and its lowered head, obsidian pillars, lava rivers and fiery glow filling the frame, ember palette, no small foreground figure, no magenta.",
-     "out": "assets/reveal_bg.png"}
-  ]
+    {"image": "assets/reveal.png", "type": "layers",
+     "prompt": "Decompose this scene into 2 layers: (1) the clean, fully inpainted volcanic lair cathedral with the colossal ember dragon, obsidian pillars and lava rivers, with the small foreground figure and foreground rock removed and filled in; (2) ONLY the dark foreground lava rock together with the small silhouetted hooded figure.",
+     "out": "assets/reveal"}
+  ],
+  "_note": "layers jobs (Nano Banana 3) write <out>_layer0.png = background, then _layer1, _layer2 ... in the order you named them. Rename them to the files your world.html uses (approach_bg / approach_portal / approach_fg ...)."
 }

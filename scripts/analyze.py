@@ -6,9 +6,11 @@ honest design critique + a /100 score + ranked fixes. Run it, fix the top 1-3, r
 Usage:
   python analyze.py --video motion.mp4 --brief "EMBERWING: a girl and her fire dragon, ember palette, the EYE is the interactive centerpiece, acts: ascent -> cave -> eye -> reveal -> hub"
 
-Requires: pip install google-genai ; export GEMINI_API_KEY=...
+Requires: pip install google-genai, and GEMINI_API_KEY (environment or the skill's .env).
+Model: Gemini Helium (gemini-helium). --model to change it.
 """
-import argparse, sys, time
+import argparse, os, sys, time
+import _env  # noqa: F401  (loads .env)
 
 JURY = """You are a senior Awwwards / FWA jury member. This is a continuous-motion capture (real scroll, frame-by-frame) of an immersive scroll-driven parallax storytelling website.
 
@@ -28,13 +30,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True)
     ap.add_argument("--brief", required=True)
-    ap.add_argument("--model", default="gemini-3.1-pro-preview")
+    ap.add_argument("--model", default="gemini-helium")
     a = ap.parse_args()
     try:
         from google import genai
         from google.genai import types
     except ImportError:
         sys.exit("pip install google-genai ; set GEMINI_API_KEY")
+    if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
+        sys.exit("GEMINI_API_KEY is not set. Make one at https://aistudio.google.com/apikey and put it in the skill's .env.")
 
     client = genai.Client()
     print("uploading...", flush=True)
@@ -54,6 +58,10 @@ def main():
             thinking_config=types.ThinkingConfig(thinking_level="high")),
     )
     print("=" * 70); print(r.text); print("=" * 70)
+    report = os.path.splitext(a.video)[0] + ".jury.md"
+    with open(report, "w", encoding="utf-8") as fh:
+        fh.write(r.text or "")
+    print("saved", report)
     try:
         client.files.delete(name=f.name)
     except Exception:

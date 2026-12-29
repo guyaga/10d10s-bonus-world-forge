@@ -1,113 +1,63 @@
 #!/usr/bin/env python3
 """
-animate.py — bring a generated still to life with image-to-video.
+animate.py - bring a generated still to life with image-to-video (first frame = your scene).
 
-First frame = your generated scene (e.g. the reveal background, or the centerpiece).
-Locked-camera prompts loop best: keep the subject still, let only fire/embers/water/glow move.
-
-Backends (auto-routes on available keys, override with --backend):
-  seedance  -> ByteDance Seedance 2.0 via Runware ($RUNWARE_API_KEY). Best motion + native audio.
-               If the `seedance-make-video` skill is installed it is used (deluxe path).
-  fal       -> Kling image-to-video via fal.ai ($FAL_KEY). Excellent, widely available fallback.
+It hands the job to the shared video runner in this skill (video.mjs): Seedance 2.6, 2.6 Flash, 2.5,
+Happy Wan or Kling 4.5 on Pika, fal or Higgsfield, whichever you have connected (check: node setup.mjs).
+It ALWAYS shows the price first and sends nothing. Add --yes only after the user said yes.
+A --name that was already sent is never sent again: collect it with  node video.mjs status --out <dir>.
 
 Usage:
-  python animate.py --image reveal_bg.png \
+  python animate.py --image assets/reveal_bg.png \
     --prompt "the dragon stays locked in place and breathes fire, embers swirl, camera static" \
-    --duration 6 --backend auto --out dragon_fire.mp4
+    --duration 5 --model seedance-2.6-flash --name dragon_fire --out clips          # price only
+  ... same command ... --yes                                                          # make it
 
-Then loop it:  python make_loop.py --in dragon_fire.mp4 --out dragon_fire_loop.mp4 --mode crossfade
+Draft first: seedance-2.6-flash at 720p (about $0.07 a second on Pika), or seedance-2.5 / kling-4.5 at 480p.
+Final: seedance-2.6 at 720p or 1080p. Then loop it:
+  python make_loop.py --in clips/dragon_fire.mp4 --out assets/dragon_fire_loop.mp4 --mode crossfade
 
-Notes:
-  - Seedance's input filter rejects photoreal human FACES (use silhouettes, or the kie.ai route).
-  - Other fal i2v models (Hailuo, Luma, Runway) work the same way — swap FAL_MODEL.
+Locked-camera prompts loop best: keep the subject still, let only fire/embers/water/glow move.
+Photoreal human faces are often refused as a first frame by Seedance; keep heroes as silhouettes.
 """
-import argparse, os, sys, time, base64, urllib.request, json
+import argparse, os, re, shutil, subprocess, sys
+from pathlib import Path
 
-SEEDANCE_SKILL = os.path.expanduser(r"~/.claude/skills/seedance-make-video/bin/make_video.py")
-FAL_MODEL = os.environ.get("FAL_MODEL", "fal-ai/kling-video/v2.5-turbo/pro/image-to-video")
-
-def _download(url, out):
-    urllib.request.urlretrieve(url, out)
-    print("done:", out, flush=True)
-
-def via_seedance_skill(args):
-    import subprocess
-    cmd = ["python", SEEDANCE_SKILL, args.prompt, "--frame-first", args.image,
-           "--duration", str(args.duration), "--resolution", args.resolution,
-           "--model", "full", "--aspect", args.aspect]
-    print("[seedance-skill]", " ".join(cmd), flush=True)
-    subprocess.run(cmd, check=False)
-    print("Check D:/Seedance Outputs/ (or the skill's --output-dir) for the mp4.", flush=True)
-
-def via_runware(args):
-    """Minimal direct Runware call (used if the seedance skill isn't installed)."""
-    key = os.environ["RUNWARE_API_KEY"]
-    import uuid
-    with open(args.image, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode()
-    task_uuid = str(uuid.uuid4())
-    body = [{
-        "taskType": "videoInference", "taskUUID": task_uuid,
-        "model": "bytedance:seedance@2.0", "positivePrompt": args.prompt,
-        "duration": int(args.duration), "width": 1280, "height": 720,
-        "frameImages": [{"inputImage": "data:image/png;base64," + b64, "frame": "first"}],
-    }]
-    req = urllib.request.Request("https://api.runware.ai/v1",
-        data=json.dumps(body).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-    print("[runware] submitting seedance@2.0 ...", flush=True)
-    resp = json.load(urllib.request.urlopen(req))
-    url = None
-    for d in resp.get("data", []):
-        url = d.get("videoURL") or url
-    if not url:
-        sys.exit("Runware returned no videoURL: " + json.dumps(resp)[:400])
-    _download(url, args.out)
-
-def via_fal(args):
-    """Kling (or any) image-to-video via fal.ai."""
-    try:
-        import fal_client
-    except ImportError:
-        sys.exit("pip install fal-client  (and set FAL_KEY)")
-    with open(args.image, "rb") as f:
-        data_url = "data:image/png;base64," + base64.b64encode(f.read()).decode()
-    print(f"[fal] {FAL_MODEL} ...", flush=True)
-    result = fal_client.subscribe(FAL_MODEL, arguments={
-        "prompt": args.prompt,
-        "image_url": data_url,
-        "duration": str(args.duration),
-        "aspect_ratio": args.aspect,
-    }, with_logs=True)
-    url = (result.get("video") or {}).get("url") if isinstance(result.get("video"), dict) else result.get("video")
-    if not url:
-        sys.exit("fal returned no video url: " + json.dumps(result)[:400])
-    _download(url, args.out)
+RUNNER = Path(__file__).resolve().parent.parent / "video.mjs"
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--image", required=True, help="first frame (your generated scene)")
+    ap.add_argument("--end", help="optional last frame")
     ap.add_argument("--prompt", required=True)
-    ap.add_argument("--duration", type=int, default=6)
+    ap.add_argument("--duration", type=int, default=5)
     ap.add_argument("--aspect", default="16:9")
     ap.add_argument("--resolution", default="720p")
-    ap.add_argument("--backend", choices=["auto", "seedance", "fal"], default="auto")
-    ap.add_argument("--out", default="animated.mp4")
+    ap.add_argument("--model", default="seedance-2.6-flash", help="seedance-2.6 | seedance-2.6-flash | seedance-2.5 | happy-wan | kling-4.5")
+    ap.add_argument("--provider", default="auto", help="auto (cheapest connected) | pika | fal | higgsfield")
+    ap.add_argument("--name", help="shot name, becomes <name>.mp4 (default: from --out)")
+    ap.add_argument("--out", default="clips", help="folder for clips (an .mp4 path also works: its folder and name are used)")
+    ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--yes", action="store_true", help="really send it (only after the user approved the price)")
     a = ap.parse_args()
 
-    backend = a.backend
-    if backend == "auto":
-        backend = "seedance" if os.environ.get("RUNWARE_API_KEY") else ("fal" if os.environ.get("FAL_KEY") else None)
-    if not backend:
-        sys.exit("No backend. Set RUNWARE_API_KEY (Seedance) or FAL_KEY (Kling via fal), or pass --backend.")
-
-    if backend == "seedance":
-        if os.path.exists(SEEDANCE_SKILL):
-            via_seedance_skill(a)
-        else:
-            via_runware(a)
-    else:
-        via_fal(a)
+    if not shutil.which("node"):
+        sys.exit("Node 18+ is needed for the video runner: https://nodejs.org")
+    out, name = a.out, a.name
+    if out.lower().endswith(".mp4"):
+        name = name or Path(out).stem
+        out = str(Path(out).parent or ".")
+    name = re.sub(r"[^A-Za-z0-9_-]", "_", name or Path(a.image).stem + "_anim")
+    cmd = ["node", str(RUNNER), "run", "--model", a.model, "--start", a.image, "--prompt", a.prompt,
+           "--duration", str(a.duration), "--resolution", a.resolution, "--aspect", a.aspect,
+           "--provider", a.provider, "--name", name, "--out", out]
+    if a.end:
+        cmd += ["--end", a.end]
+    if a.no_audio:
+        cmd.append("--no-audio")
+    if a.yes:
+        cmd.append("--yes")
+    sys.exit(subprocess.run(cmd).returncode)
 
 if __name__ == "__main__":
     main()
