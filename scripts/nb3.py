@@ -66,13 +66,20 @@ def _cost(j):
     other = u.get("total_output_tokens", 0) - img + u.get("total_thought_tokens", 0)
     return (u.get("total_input_tokens", 0) * 1.5 + other * 7.5 + img * 30) / 1e6
 
+def estimate(size="2048x1152", quality="high", refs=0):
+    """Rough price before the call, in dollars."""
+    res = _shape(size)[1]
+    return round({"1K": 0.034, "2K": 0.05, "4K": 0.11}[res] + refs * 0.002 + (0.01 if quality == "high" else 0.005), 3)
+
 def make(prompt, out, size="2048x1152", quality="high", image=None, transparent=False):
+    """`image` is a path or a list of paths (up to 14 references: product, chosen key frame, character)."""
     ratio, res = _shape(size)
-    inp = ([_image(image)] if image else []) + [{"type": "text", "text": prompt}]
+    images = [image] if isinstance(image, str) else list(image or [])
+    inp = [_image(p) for p in images] + [{"type": "text", "text": prompt}]
     fmt = {"type": "image", "mime_type": "image/png", "image_size": res, "aspect_ratio": ratio}
     if transparent:
         fmt["background"] = "transparent"
-    j = _call({"model": MODEL, "input": inp if image else prompt, "response_format": fmt,
+    j = _call({"model": MODEL, "input": inp if images else prompt, "response_format": fmt,
                "generation_config": {"thinking_level": "high" if quality == "high" else "medium"}})
     imgs = _images(j) if j else []
     if not imgs:

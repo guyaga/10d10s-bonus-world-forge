@@ -1,0 +1,119 @@
+{
+  "lang": "en",
+  "title": "Tidra - the bottle that keeps count",
+  "description": "A scroll story for Tidra, a smart reusable bottle whose lid ring glows when you forget to drink.",
+  "footer": "Tidra is an invented brand, made to demo the World Forge skill.",
+  "brand": {
+    "name": "Tidra"
+  },
+  "theme": {
+    "bg": "#0b1a22",
+    "ink": "#e9efec",
+    "soft": "#9db3b0",
+    "accent": "#8fe3cc",
+    "display": "Instrument Serif",
+    "body": "Inter",
+    "display_weight": 400,
+    "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&display=swap"
+  },
+  "assets": "assets",
+  "clips": "clips",
+  "cta": {
+    "label": "Join the first batch",
+    "short": "Join",
+    "href": "https://example.com/tidra"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "scene": "hero",
+      "image": "hook.png",
+      "phone": {
+        "focus": 0.8
+      },
+      "title": "Three o'clock. Your water hasn't moved.",
+      "text": "The glass you poured at nine is still full.",
+      "alt": "A busy desk at dusk, a laptop glowing and a full glass of water untouched"
+    },
+    {
+      "id": "problem",
+      "scene": "layers",
+      "layers": [
+        "problem_layer0.png",
+        "problem_layer1.png"
+      ],
+      "depth": [
+        0.25,
+        1
+      ],
+      "phone": {
+        "focus": 0.62
+      },
+      "title": "Busy days don't feel thirsty.",
+      "lines": [
+        "Meetings stack up.",
+        "Coffee goes cold.",
+        "The water just waits."
+      ],
+      "alt": "An office desk at blue hour, the city lights behind the window"
+    },
+    {
+      "id": "turn",
+      "scene": "video",
+      "video": "turn2.mp4",
+      "desktop": "scrub",
+      "loop": false,
+      "phone": {
+        "focus": 0.74
+      },
+      "title": "Then something on the desk remembers for you.",
+      "text": "A soft ring of light, only when it has been too long.",
+      "alt": "The ring in a bottle's lid slowly starts to glow"
+    },
+    {
+      "id": "reveal",
+      "scene": "reveal",
+      "image": "reveal.png",
+      "place": "top start",
+      "phone": {
+        "focus": 0.5,
+        "place": "bottom"
+      },
+      "title": "Meet Tidra.",
+      "text": "The bottle that keeps count, so you don't have to.",
+      "alt": "The Tidra bottle on a stone block, its lid ring glowing mint"
+    },
+    {
+      "id": "details",
+      "scene": "steps",
+      "image": "details.png",
+      "title": "Small things, done quietly.",
+      "steps": [
+        {
+          "title": "A ring that notices",
+          "text": "After 45 quiet minutes the ring glows. One sip and it fades."
+        },
+        {
+          "title": "Counts every sip",
+          "text": "A sensor in the lid fills the ring through the day. You see your progress without an app."
+        },
+        {
+          "title": "Charges once a month",
+          "text": "USB-C on the lid. A steel body that keeps water cold all day."
+        }
+      ],
+      "alt": "Close-up of the Tidra lid with its glowing ring and charging port"
+    },
+    {
+      "id": "close",
+      "scene": "close",
+      "image": "close.png",
+      "phone": {
+        "focus": 0.72
+      },
+      "title": "Five o'clock. Ring complete.",
+      "text": "The first batch of Tidra bottles ships in spring.",
+      "alt": "Seen from above, the bottle on a dark desk, its lid ring a complete circle of light"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"directions": [
+ {"name": "A - Quiet daylight", "image": "assets/dir_a.png", "palette": ["#eeece6", "#8fa596", "#2b2f2c"], "display": "Fraunces", "body": "Inter",
+  "fonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400&display=swap", "note": "Calm morning, the bottle as a quiet object."},
+ {"name": "B - Blue hour", "image": "assets/dir_b.png", "palette": ["#0b1a22", "#8fe3cc", "#e9efec"], "display": "Instrument Serif", "body": "Inter",
+  "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400&display=swap", "note": "Dusk desk, the glow ring is the only light."}
+]}

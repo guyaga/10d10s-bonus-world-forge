@@ -1,0 +1,123 @@
+/* World Forge scroll-story base. Mobile first. Logical properties everywhere, so dir="rtl" just works.
+   Without JavaScript, or with reduced motion, every beat is a complete, readable, still scene. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(1rem,.95rem + .3vw,1.2rem);line-height:1.55;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px;top:0}
+.skip:focus{inset-inline-start:1rem;top:1rem;z-index:50;background:var(--bg);padding:.5rem .8rem}
+
+/* header */
+.top{position:fixed;inset-block-start:0;inset-inline:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:max(.8rem,env(safe-area-inset-top)) var(--pad) .8rem;pointer-events:none}
+.top>*{pointer-events:auto}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(var(--bg-rgb) / .62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-block-end:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.mark{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;text-decoration:none;margin-inline-end:auto;text-shadow:0 1px 12px rgb(0 0 0 / .35)}
+.mark img{height:28px;width:auto}
+.lang{font-size:.85rem;text-decoration:none;opacity:.85;text-shadow:0 1px 10px rgb(0 0 0 / .4)}
+.top .btn{font-size:.85rem;padding:.55rem .95rem;min-height:40px}
+.bar{position:fixed;inset-block-start:0;inset-inline:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:var(--start);z-index:21}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.4rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;line-height:1.1}
+.btn:hover{filter:brightness(1.08)}
+.top .btn{transition:opacity .3s ease,transform .3s ease}
+.top .btn.away{opacity:0;transform:translateY(-8px);pointer-events:none}
+
+/* type */
+h1,h2,h3{font-family:var(--display);font-weight:var(--display-weight,500);line-height:1.02;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.6rem + 6vw,7.5rem)}
+h2{font-size:clamp(2rem,1.3rem + 3.6vw,5rem)}
+h3{font-size:clamp(1.3rem,1.1rem + 1vw,1.9rem)}
+p{margin:0 0 .8em;max-width:38ch;text-wrap:pretty}
+.kicker{font-size:.9rem;letter-spacing:.06em;color:var(--soft);margin-bottom:1rem}
+.lines p{font-size:clamp(1.15rem,1rem + .9vw,1.7rem);line-height:1.3;max-width:24ch;margin-bottom:.6em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block}
+
+/* every beat */
+.beat{position:relative}
+.stage{position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate}
+.media,.layer{position:absolute;inset:0}
+.media img,.layer img,.media video{width:100%;height:100%;object-fit:cover}
+.layer img{object-fit:cover}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgb(var(--bg-rgb) / .92) 0%,rgb(var(--bg-rgb) / .55) 32%,rgb(var(--bg-rgb) / 0) 62%)}
+.copy{position:absolute;z-index:3;inset-inline:var(--pad);inset-block-end:max(2.2rem,7svh,env(safe-area-inset-bottom))}
+.copy p{color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.place-top .copy{inset-block-end:auto;inset-block-start:max(5.5rem,14svh)}
+.place-top .scrim{background:linear-gradient(to bottom,rgb(var(--bg-rgb) / .85) 0%,rgb(var(--bg-rgb) / .35) 35%,rgb(var(--bg-rgb) / 0) 60%)}
+
+/* text position for phones and portrait tablets ("phone": {"place": "bottom"} or "top"), when the crop puts the subject where the text would be */
+@media (max-width:767px),(orientation:portrait) and (max-width:1100px){
+  .phone-bottom .copy{inset-block-start:auto;inset-block-end:max(2.2rem,7svh,env(safe-area-inset-bottom))}
+  .phone-bottom .scrim{background:linear-gradient(to top,rgb(var(--bg-rgb) / .92) 0%,rgb(var(--bg-rgb) / .55) 32%,rgb(var(--bg-rgb) / 0) 62%)}
+  .phone-top .copy{inset-block-end:auto;inset-block-start:max(5.5rem,14svh)}
+  .phone-top .scrim{background:linear-gradient(to bottom,rgb(var(--bg-rgb) / .85) 0%,rgb(var(--bg-rgb) / .35) 35%,rgb(var(--bg-rgb) / 0) 60%)}
+}
+
+/* hero */
+.beat--hero .scrim{background:linear-gradient(to top,rgb(var(--bg-rgb) / .95) 0%,rgb(var(--bg-rgb) / .7) 38%,rgb(var(--bg-rgb) / 0) 70%)}
+.beat--hero .copy p{font-size:clamp(1.05rem,1rem + .5vw,1.35rem)}
+.cue{display:inline-block;margin-top:1.2rem;font-size:.85rem;color:var(--soft)}
+
+/* video (mobile plan: a 4:5 card that plays when it is on screen, text under it) */
+.beat--video .stage{height:auto;min-height:0;padding:6rem var(--pad) 3rem;overflow:visible}
+.beat--video .media{position:relative;inset:auto;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0003}
+.beat--video .scrim{display:none}
+.beat--video .copy{position:static;margin-top:1.6rem}
+
+/* reveal */
+.beat--reveal .media{will-change:clip-path}
+
+/* steps (mobile plan: the picture sticks to the top half, the steps pass under it) */
+.steps{display:grid;grid-template-columns:1fr}
+.steps .pic{position:sticky;inset-block-start:0;height:46svh;z-index:2;overflow:hidden}
+.steps-head{padding:5rem var(--pad) 1.5rem}
+.steps .head{display:none}
+.steps .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.steps .pic img+img{opacity:0}
+.steps .pic::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(to top,var(--bg),transparent)}
+.steps .list{padding:4svh var(--pad) 20svh;position:relative;z-index:1}
+.steps .head{padding:2rem 0 1rem}
+.step{min-height:40svh;display:flex;flex-direction:column;justify-content:center;border-block-start:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-block:2rem}
+.step h3{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.8rem)}
+.step p{color:var(--soft);font-size:clamp(1rem,.95rem + .4vw,1.25rem)}
+
+/* close */
+.beat--close .copy{inset-block-end:max(3rem,12svh)}
+.foot{padding:2.5rem var(--pad) calc(2.5rem + env(safe-area-inset-bottom));font-size:.85rem;color:var(--soft);display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+
+:root{--pad:clamp(1.25rem,5vw,4.5rem)}
+
+/* tablet and up */
+@media (min-width:768px){
+  .media img,.layer img,.media video{object-position:var(--fx,50%) 50%}  /* keep the subject on tall tablets (phones get their own crop) */
+  .copy{max-width:min(40rem,48vw)}
+  .place-end .copy{inset-inline-start:auto}
+  .place-center .copy{inset-inline:0;margin-inline:auto;text-align:center}
+  .place-center .copy p{margin-inline:auto}
+  .place-end .scrim,.place-start .scrim{background:linear-gradient(to top,rgb(var(--bg-rgb) / .85) 0%,rgb(var(--bg-rgb) / 0) 55%)}
+  .beat--video .stage{height:100svh;padding:0;overflow:hidden}
+  .beat--video .media{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+  .beat--video .scrim{display:block}
+  .beat--video .copy{position:absolute;margin:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps-head{display:none}
+  .steps .head{display:block}
+  .steps .pic{height:100svh;order:var(--pic-order,0)}
+  .steps .pic::after{display:none}
+  .steps .list{padding:30svh var(--pad) 30svh;max-width:40rem}
+  .step{min-height:58svh}
+}
+
+/* motion is on: these states are only set when GSAP runs and the visitor did not ask for less motion */
+/* steps in view light up by colour, not by fading, so every step keeps readable contrast */
+.motion .step h3{color:var(--soft);transition:color .5s ease}
+.motion .step.on h3{color:var(--ink)}
+.motion .step{transition:border-color .5s ease}
+.motion .step.on{border-block-start-color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .steps .pic img{transition:none}
+}

@@ -23,3 +23,10 @@ def maker(choice=None):
     else:
         from nb3 import make
     return make
+
+def estimator(choice=None):
+    if engine(choice) == "openai":
+        from gpt_image import estimate
+    else:
+        from nb3 import estimate
+    return estimate

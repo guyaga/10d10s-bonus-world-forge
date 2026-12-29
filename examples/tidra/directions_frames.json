@@ -1,0 +1,10 @@
+{
+  "out_dir": "assets",
+  "size": "1536x864",
+  "quality": "medium",
+  "style": "Product key frame for a scroll story. A slim matte reusable water bottle with a thin ring of light set into the top of its lid; the brand is invented, show NO text, NO logos, NO watermark. Photoreal, 50mm lens, shallow depth of field, calm empty space on the left third for a headline.",
+  "scenes": [
+    {"name": "dir_a.png", "prompt": "Direction A, QUIET DAYLIGHT: editorial still life on a pale limestone desk by a north-facing window, soft morning light, sage green bottle, chalk white and warm grey surroundings, a linen notebook and a ceramic cup out of focus, the lid ring glows a faint soft white. Airy, clean, Scandinavian calm."},
+    {"name": "dir_b.png", "prompt": "Direction B, BLUE HOUR: a dark desk at dusk, deep ink-blue and teal shadows, city lights soft and out of focus through a window behind, a deep navy bottle, the lid ring glows mint-teal and is the main light source, casting a gentle glow on the wood. Cinematic, quiet, intimate."}
+  ]
+}

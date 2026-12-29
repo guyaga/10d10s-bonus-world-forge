@@ -1,0 +1,7 @@
+{
+  "size": "2048x1152",
+  "jobs": [
+    {"image": "assets/problem.png", "type": "layers", "out": "assets/problem",
+     "prompt": "Decompose this scene into 2 layers: (1) the clean background: the window, city and sky and the far desk, with the near foreground objects removed and the space filled in naturally; (2) ONLY the near foreground objects in the lower right (notebooks, mug and anything else close to camera) on a transparent background."}
+  ]
+}

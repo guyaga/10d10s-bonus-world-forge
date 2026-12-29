@@ -1,0 +1,43 @@
+{
+  "out_dir": "assets",
+  "size": "2048x1152",
+  "quality": "medium",
+  "refs": [
+    "assets/dir_b.png"
+  ],
+  "style": "Same world, light, palette and bottle as the reference image: blue-hour city office, deep ink-blue and teal shadows, the same deep navy matte bottle with the thin glowing ring in its lid. Photoreal, cinematic, 35-50mm lens, shallow depth of field. NO text, NO logos, NO watermark, no people's faces.",
+  "scenes": [
+    {
+      "name": "hook.png",
+      "prompt": "HOOK, late afternoon turning to dusk: a busy desk seen from a low angle, an open laptop glowing, sticky notes and papers, and in the right third a tall clear glass of water, full to the top and clearly untouched, catching the last warm light. No coffee cup, no bottle in this shot. Lower left third calm and dark for a headline."
+    },
+    {
+      "name": "problem.png",
+      "prompt": "PROBLEM, clear depth layers: foreground in the lower right a stack of notebooks and a cold coffee mug close to camera and slightly out of focus; midground a desk with the laptop; background floor-to-ceiling window with the city at blue hour. The left half of the frame is calm sky and window for text. NO bottle anywhere in this shot."
+    },
+    {
+      "name": "turn.png",
+      "prompt": "TURN: the same dark desk in dim light, the navy bottle stands on the right third, its lid ring JUST starting to glow mint-teal, faint reflection on the wood, everything else quiet and dark. Camera at desk height, static. Left half dark and empty."
+    },
+    {
+      "name": "reveal.png",
+      "prompt": "REVEAL, hero product shot: the navy bottle centered on a dark stone block, the lid ring glowing mint-teal at full strength, a soft halo of light on the stone, out-of-focus city lights behind. Symmetrical, monumental, lots of dark space above and around."
+    },
+    {
+      "name": "details.png",
+      "size": "1536x1920",
+      "prompt": "DETAIL, portrait close-up of the top third of the navy bottle and its lid, the glowing mint-teal ring sharp in focus, fine matte texture and a tiny charging port detail visible on the lid's side, dark teal background with soft bokeh."
+    },
+    {
+      "name": "close.png",
+      "prompt": "CLOSE, night, seen from directly above (top-down): the same navy bottle standing on the dark wood desk next to a closed laptop, its lid ring seen from above as a complete, perfectly round circle of mint-teal light, softly lighting the wood around it. Calm, finished, minimal. Bottle in the right third, the left half dark and empty for a headline and a button."
+    },
+    {
+      "name": "turn_off.png",
+      "refs": [
+        "assets/turn.png"
+      ],
+      "prompt": "Recreate the second reference image exactly - same framing, bottle, desk, window and city lights - but the ring in the bottle's lid is completely dark and unlit, and there is no teal glow on the desk at all. Only the city lights and dusk sky light the scene."
+    }
+  ]
+}

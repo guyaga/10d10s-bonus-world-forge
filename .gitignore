@@ -4,12 +4,12 @@
 __pycache__/
 *.pyc
 node_modules/
-# QA capture scratch
-wf_frames_*/
-frames_*/
-motion*.mp4
-# your generated working assets and clips (commit deliberately, not by accident)
+# GSAP files build.py downloads once
+vendor/
+# your stories: pictures, clips, built sites and checks (commit deliberately, not by accident)
 /assets/
 /clips/
 jobs.json
 *_raw.png
+*/site/
+*/check/

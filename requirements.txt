@@ -1,4 +1,5 @@
 # Image and video calls need no packages (plain HTTP, and Node 18+ for the video runner video.mjs).
-playwright>=1.45        # QA capture (then: playwright install chromium)
-google-genai>=1.0       # the Gemini Helium jury score (analyze.py)
-# ffmpeg + ffprobe must be on your PATH (make_loop.py, capture.py).
+pillow>=11.3            # AVIF + WebP responsive images (build.py)
+playwright>=1.45        # boards, screenshots, scroll recordings (then: playwright install chromium)
+google-genai>=1.0       # the Gemini Helium review (analyze.py)
+# ffmpeg must be on your PATH (clips for the web, recordings). Lighthouse runs through npx (Node).
