@@ -4,6 +4,17 @@ A Claude Code skill that turns a **product, service or idea into a story told by
 
 ![Cover](cover.jpg)
 
+## At a glance
+
+- **What it makes:** a one-page scroll story (5-8 beats, phone-first, Hebrew RTL or English) with pinned scenes, parallax layers and optional short clips, checked on three screen sizes and put on a Netlify draft link.
+- **Good for:** telling a product's story by scrolling; explaining a service; an idea or cause page that ends with one action; a launch page where order and motion carry the message.
+- **Models and tools:** GPT Image 2.5 for pictures (default) or Nano Banana 3; Gemini for the layer split and Gemini Helium for the review; GSAP ScrollTrigger; Playwright and Lighthouse for checks; Netlify for the link. Optional video: Seedance 2.6 / 2.5, Kling 4.5 or Happy Wan on Pika, fal or Higgsfield.
+- **What you need:** Python 3.9+, Node 18+, ffmpeg; one image key: `OPENAI_API_KEY` (verified OpenAI organisation) and/or `GEMINI_API_KEY` (billing on); Netlify CLI (`npm i -g netlify-cli`, then `netlify login`). Optional video, one is enough: `PIKA_API_KEY` (Pika has no CLI), fal's CLI (`irm https://genmedia.sh/install.ps1 | iex` on Windows or `curl -fsSL https://genmedia.sh/install | sh`, then `genmedia setup`) or `FAL_KEY`, or Higgsfield (`npm i -g @higgsfield/cli`, then `higgsfield auth login`).
+- **Cost:** about $1.60 for one story with one clip and no re-makes (December 2026 test: directions $0.02, 6 beat pictures $0.14, one layer split $0.14, a 5 s Seedance 2.6 clip $1.27 on Pika), plus a Gemini review per round. A story from stills only costs less. Every paid step prints its price and waits for your yes.
+- **Time:** a first draft link usually takes under an hour, most of it waiting for your approvals at each stop (estimate).
+- **Works with:** brand-kit, landing-page-builder, shoppable-film-site, gpt2-image, nano-banano-pro, seedance, kling, happy-wan.
+- **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-world-forge ~/.claude/skills/10d10s-bonus-world-forge`
+
 ## What it makes
 
 - A one-page scroll story: hook, problem or world, turn, reveal, proof, and one call to action at the end.
@@ -72,3 +83,7 @@ brief → story (approve) → art direction (pick one) → visuals per beat (app
 - `examples/tidra/`: the manifests and `story.json` of a test story (an invented smart bottle brand).
 
 Part of the Sparta video pack.
+
+---
+
+Made by Guy Aga for **Sparta by Guyaga**, the Hebrew-first AI club at https://guyaga.club. Members get the step-by-step video for this skill, the courses, hourly AI news and the community.

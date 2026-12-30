@@ -108,3 +108,5 @@ Give the member the draft URL and the phone screenshots. A draft is not producti
 ## Report at the end
 
 The link, the three device screenshots, Lighthouse mobile scores, what was spent per step, and what is still open (missing facts, weak beats, an optional "later" list kept short).
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
