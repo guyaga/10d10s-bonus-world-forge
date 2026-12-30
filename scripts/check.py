@@ -182,7 +182,7 @@ def main():
 
     screens = [x for x in a.screens.split(",") if x and x != "none"]
     with sync_playwright() as pw:
-        br = pw.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        br = pw.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", "--use-angle=default", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"])
         for name in screens:
             w, h, dpr, touch = SCREENS[name]
             vid_dir = out / f"_rec_{name}"
@@ -196,6 +196,13 @@ def main():
             pg.add_init_script(f"({CLS_JS})()")
             pg.goto(url, wait_until="load")
             pg.wait_for_timeout(2500)
+            if pg.evaluate("() => document.documentElement.classList.contains('motion')"):   # 3D engines: wait for the first frames
+                try:
+                    pg.wait_for_function("() => window.__ready === true", timeout=120000)
+                    m_ready = pg.evaluate("() => performance.now()")
+                    print(f"{name:7s} 3D ready after {m_ready / 1000:.1f} s", flush=True)
+                except Exception:
+                    errs.append("3D world did not become ready within 120 s")
             load_cls = pg.evaluate("() => +(window.__cls || 0).toFixed(4)")   # what Lighthouse calls CLS: shifts while loading
             record_scroll(pg, a.seconds)
             m = pg.evaluate(METRICS_JS)

@@ -1,0 +1,25 @@
+{
+  "engine": "orbit",
+  "lang": "en", "dir": "ltr",
+  "title": "PRODUCT | one line",
+  "description": "One sentence for search and link previews.",
+  "brand": {"name": "PRODUCT", "bg": "#101010", "bg2": "#2a2622", "floor": "#1a1816", "ink": "#f3efe6", "accent": "#e2b45a",
+            "fontDisplay": "Instrument Serif", "fontBody": "Geist", "fontMono": "Geist Mono"},
+  "product": {"glb": "assets/product.glb", "position": [0, 0, 0], "height": 0.5, "rotY": 0, "idleSpin": 0.15, "matte": false},
+  "fov": 40,
+  "beats": [
+    {"id": "hook", "rail": "Hook", "kicker": "KICKER", "title": "A hook line with one *accent* word.", "body": "One short sentence.",
+     "cam": {"pos": [0, 0.35, 2.2], "look": [0, 0.25, 0]}, "show": 1, "bg": "#101010", "bg2": "#2a2622", "lightAngle": 40},
+    {"id": "problem", "rail": "Problem", "kicker": "01", "title": "The problem, felt.", "side": "right",
+     "cam": {"pos": [-1.1, 0.6, 1.2], "look": [0, 0.25, 0]}, "show": 1, "spin": 60, "light": 0.8, "lightAngle": 160},
+    {"id": "reveal", "rail": "Reveal", "kicker": "02", "title": "The turn: what it does.",
+     "cam": {"pos": [0.3, 0.3, 0.9], "look": [0, 0.28, 0]}, "show": 1, "spin": 180, "bg": "#1e1a14", "bg2": "#4a3c28"},
+    {"id": "details", "rail": "Details", "kicker": "03", "title": "Three true details.", "side": "right",
+     "cam": {"pos": [0.9, 0.15, 0.7], "look": [0, 0.22, 0]}, "show": 1, "spin": 250,
+     "facts": [["VALUE", "label"], ["VALUE", "label"], ["VALUE", "label"]],
+     "callouts": [{"label": "A detail", "at": [0, 0.3, 0.12]}]},
+    {"id": "close", "rail": "Close", "kicker": "04", "title": "The close.", "side": "center",
+     "cam": {"pos": [0, 0.9, 2.6], "look": [0, 0.2, 0]}, "show": 1, "spin": 360}
+  ],
+  "cta": {"label": "The one action", "short": "Action", "href": "#", "fine": ""}
+}

@@ -1,5 +1,10 @@
 # Performance budget
 
+This page covers the image engines (Depth Layers, Scrubbed Film, `build.py`). The 3D engines have their own budget, printed by
+`build_world.py`: first view (HTML, CSS, runtime, first poster) under 450 KB; phone 3D files under 7 MB (splat 300-400k splats as SOG,
+GLB under 2 MB with meshopt and WebP); desktop under 16 MB. Libraries for a splat story are about 1.5 MB over the wire (three.js + Spark),
+loaded after the first paint. See `world-engines.md` and `pro-checklist.md`.
+
 The story should feel instant on a mid-range phone on 4G. build.py prints every file against these numbers.
 
 | What | Budget | How |

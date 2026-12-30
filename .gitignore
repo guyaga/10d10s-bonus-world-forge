@@ -13,3 +13,12 @@ jobs.json
 *_raw.png
 */site/
 */check/
+# 3D story files (worlds and models are big: keep them in the story folder, not in the skill)
+*.sog
+*.spz
+*.ply
+*.glb
+fal_jobs.json
+*/posters/
+*/raw/
+*/probe/

@@ -1,0 +1,204 @@
+{
+ "engine": "splat",
+ "lang": "en",
+ "dir": "ltr",
+ "title": "Verdel | The planter that remembers",
+ "description": "A stoneware planter with a 21-day water reservoir. A scroll story through the greenhouse where it was born.",
+ "brand": {
+  "name": "Verdel",
+  "bg": "#0e1611",
+  "bg2": "#1b2a20",
+  "ink": "#f4efe3",
+  "accent": "#d8b26a",
+  "fontDisplay": "Instrument Serif",
+  "fontBody": "Geist",
+  "fontMono": "Geist Mono"
+ },
+ "world": {
+  "desktop": "assets/world_desktop.sog",
+  "phone": "assets/world_phone.sog",
+  "flipY": true
+ },
+ "product": {
+  "glb": "assets/product.glb",
+  "position": [
+   0.0,
+   -1.59,
+   -2.4
+  ],
+  "height": 0.5,
+  "rotY": 0,
+  "idleSpin": 0.12,
+  "matte": true
+ },
+ "fov": 58,
+ "drift": 0.03,
+ "beats": [
+  {
+   "id": "hook",
+   "rail": "Hook",
+   "kicker": "Verdel / a greenhouse story",
+   "title": "Some things grow best when *nobody* is watching.",
+   "body": "Scroll slowly. You are walking into the place where Verdel was made.",
+   "cam": {
+    "pos": [
+     0,
+     0,
+     1.2
+    ],
+    "look": [
+     0,
+     -0.15,
+     -4
+    ]
+   }
+  },
+  {
+   "id": "world",
+   "rail": "World",
+   "kicker": "01  The aisle",
+   "title": "Every plant here was left alone for *three weeks*.",
+   "body": "No one came to water them. That was the point of the test.",
+   "cam": {
+    "pos": [
+     -0.1,
+     -0.15,
+     -0.6
+    ],
+    "look": [
+     0.5,
+     -0.45,
+     -4.5
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "rail": "Turn",
+   "kicker": "02  The secret",
+   "title": "The water was already *there*.",
+   "side": "right",
+   "body": "Under the soil, a stoneware reservoir. A cotton wick drinks only when the roots ask.",
+   "cam": {
+    "pos": [
+     0,
+     0.3,
+     -1.7
+    ],
+    "look": [
+     0,
+     1.7,
+     -5
+    ]
+   },
+   "dim": 0.1
+  },
+  {
+   "id": "reveal",
+   "rail": "Reveal",
+   "kicker": "03  Meet Verdel",
+   "title": "The planter that *remembers*.",
+   "body": "Matte sage stoneware, a brass foot, and a small glass window that shows you how much water is left.",
+   "cam": {
+    "pos": [
+     0.0,
+     -1.0,
+     -1.25
+    ],
+    "look": [
+     0,
+     -1.38,
+     -2.4
+    ],
+    "fov": 46
+   },
+   "show": 1,
+   "dim": 0.3,
+   "spin": 0
+  },
+  {
+   "id": "details",
+   "rail": "Details",
+   "kicker": "04  Up close",
+   "title": "Three small things, *done well*.",
+   "side": "right",
+   "cam": {
+    "pos": [
+     -0.75,
+     -1.18,
+     -1.7
+    ],
+    "look": [
+     0,
+     -1.4,
+     -2.4
+    ],
+    "fov": 44
+   },
+   "show": 1,
+   "dim": 0.45,
+   "spin": -47,
+   "facts": [
+    [
+     "21 days",
+     "of water, one fill"
+    ],
+    [
+     "1 window",
+     "to read the level"
+    ],
+    [
+     "0 drips",
+     "sealed stoneware"
+    ]
+   ],
+   "callouts": [
+    {
+     "label": "Water window",
+     "at": [
+      0.0,
+      0.13,
+      0.135
+     ]
+    },
+    {
+     "label": "Brass foot",
+     "at": [
+      0.0,
+      0.035,
+      0.13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "rail": "Close",
+   "kicker": "05  First kiln run",
+   "title": "Leave it. *It remembers.*",
+   "side": "center",
+   "body": "The first 300 Verdels come out of the kiln in March.",
+   "cam": {
+    "pos": [
+     0.0,
+     -0.25,
+     -0.3
+    ],
+    "look": [
+     0,
+     -1.25,
+     -2.6
+    ]
+   },
+   "show": 1,
+   "dim": 0.2,
+   "spin": 20
+  }
+ ],
+ "cta": {
+  "label": "Reserve one",
+  "short": "Reserve",
+  "href": "#reserve",
+  "fine": "An invented product, made to show the World Forge skill. No orders are taken."
+ }
+}

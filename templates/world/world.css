@@ -1,0 +1,112 @@
+/* World Forge 3D runtime styles. Colours and fonts come from :root variables that build_world.py writes from story.json. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 400 clamp(15px, 1.05vw + 10px, 19px)/1.55 var(--font-body); overflow-x: clip; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* the stage: the canvas sits on top of the first poster, both fixed behind the words */
+.stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.stage picture, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.live #gl { opacity: 1; }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, color-mix(in srgb, var(--bg) 70%, transparent) 100%); }
+.grain { position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.load { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 6; pointer-events: none; transition: opacity .6s .4s; }
+.load i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(.04); transition: transform .3s; }
+.live .load, .still .load { opacity: 0; }
+
+/* header */
+.top { position: fixed; z-index: 5; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) clamp(18px, 3vw, 44px) 0; mix-blend-mode: difference; color: #fff; }
+.mark { font: 400 clamp(20px, 1.6vw + 8px, 28px)/1 var(--font-display); letter-spacing: .01em; text-decoration: none; }
+.top .go { font: 500 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  padding: 11px 16px; border: 1px solid currentColor; border-radius: 99px; }
+
+/* the rail: where you are in the story */
+.rail { position: fixed; z-index: 5; right: clamp(14px, 2.2vw, 36px); top: 50%; transform: translateY(-50%); margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 14px; justify-items: end; }
+.rail::before { content: ""; position: absolute; right: 3px; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.rail b { position: absolute; right: 3px; top: 0; bottom: 0; width: 1px; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); }
+.rail li { position: relative; display: flex; align-items: center; gap: 10px; font: 500 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent); transition: color .4s; }
+.rail li span { opacity: 0; transform: translateX(6px); transition: .4s; }
+.rail li::after { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; background: var(--bg); }
+.rail li.on { color: var(--ink); }
+.rail li.on span { opacity: 1; transform: none; }
+.rail li.on::after { background: var(--accent); border-color: var(--accent); }
+
+/* beats: real sections the reader scrolls through */
+main { position: relative; z-index: 4; }
+.beat { position: relative; overflow-x: clip; min-height: var(--beat-h, 165vh); display: flex; align-items: center; padding: 0 clamp(20px, 6vw, 110px); }
+.beat:first-child { min-height: 140vh; align-items: flex-start; padding-top: 30vh; }
+.beat:last-child { min-height: 120vh; }
+.copy { position: sticky; top: 22vh; max-width: min(640px, 92vw); padding-block: 4vh; text-shadow: 0 1px 24px color-mix(in srgb, var(--bg) 55%, transparent); }
+/* a soft pool of shade behind the words so they read over any world */
+.copy::before { content: ""; position: absolute; z-index: -1; inset: -18vh -30vw -18vh -14vw; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) var(--scrim, 62%), transparent), transparent); }
+.beat[data-side="right"] .copy::before { inset: -18vh -14vw -18vh -30vw; }
+.beat[data-side="center"] .copy::before { inset: -14vh -22vw; }
+/* the first beat's words rise in with CSS, so they paint at once (good LCP) */
+:root:not(.still):not(.poster) .hero .w > span { animation: rise 1.1s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 55ms + 150ms); }
+:root:not(.still):not(.poster) .hero ~ * { animation: fade .9s ease both .7s; }
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+.beat[data-side="right"] { justify-content: flex-end; }
+.beat[data-side="center"] { justify-content: center; text-align: center; }
+.beat[data-side="center"] .copy { margin-inline: auto; }
+.kicker { font: 500 11px/1.2 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+.copy h1, .copy h2 { font: 400 clamp(44px, 6.4vw, 118px)/.94 var(--font-display); letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; }
+.copy h2 { font-size: clamp(38px, 5vw, 92px); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w > span { display: inline-block; }
+.copy em { font-style: italic; color: var(--accent); }
+.body { max-width: 36ch; margin: 0; color: color-mix(in srgb, var(--ink) 82%, transparent); text-wrap: pretty; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 26px 0 0; padding: 0; list-style: none; font: 500 12px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.facts b { display: block; font: 400 clamp(26px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 4px; }
+.cta { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 18px 28px; border-radius: 99px; background: var(--accent); color: var(--bg);
+  font: 600 14px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: transform .3s, box-shadow .3s; }
+.cta:hover, .cta:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 40px -12px var(--accent); }
+.cta::after { content: "\2192"; font-size: 18px; }
+.fine { margin-top: 18px; font-size: 13px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+
+/* callouts pinned to points on the product */
+.callouts { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.callout { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.callout span { position: absolute; left: 14px; top: -9px; white-space: nowrap; font: 500 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+  padding: 7px 10px; border-radius: 99px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); color: var(--ink); }
+.callout::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+
+/* phones: words sit low over a soft scrim so the world stays visible above them */
+@media (max-width: 760px) {
+  .rail li span { display: none; }
+  .rail { gap: 12px; right: 10px; }
+  .beat, .beat:first-child { align-items: flex-end; padding: 0 22px 0 20px; }
+  .beat:first-child { padding-top: 0; }
+  .copy { top: auto; bottom: 0; position: sticky; padding: 34vh 0 max(9vh, env(safe-area-inset-bottom)); }
+  .copy::before { content: ""; position: absolute; inset: 18vh -22px 0 -22px; z-index: -1;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 78%, transparent) 45%, var(--bg)); }
+  .beat[data-side="right"], .beat[data-side="center"] { justify-content: flex-start; text-align: left; }
+  .top .go { padding: 9px 12px; font-size: 11px; }
+  .callout span { font-size: 10px; }
+}
+
+/* reduced motion or no WebGL2: every beat is a finished still scene with its poster */
+.still #gl, .still .callouts, .still .load { display: none; }
+.still .stage { display: none; }
+.still .beat { min-height: 100vh; min-height: 100svh; background: var(--bg); overflow: hidden; }
+.still .beat > picture { position: absolute; inset: 0; z-index: -1; }
+.still .beat > picture img { width: 100%; height: 100%; object-fit: cover; }
+.still .copy { position: relative; top: auto; }
+.beat > picture { display: none; }
+.still .beat > picture { display: block; }
+
+/* poster mode (posters.py): only the picture */
+.poster .top, .poster .rail, .poster main, .poster .grain, .poster .callouts, .poster .load, .poster .stage::after, .poster .stage picture { display: none !important; }
+.poster #gl { opacity: 1; transition: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

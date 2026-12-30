@@ -20,7 +20,7 @@ def line(ok, what, fix=None, optional=False):
 
 print("Tools")
 line(sys.version_info >= (3, 9), f"Python {sys.version.split()[0]}", "Install Python 3.9 or newer")
-line(bool(shutil.which("node")), "Node (video runner)", "Install Node 18+ from https://nodejs.org")
+line(bool(shutil.which("node")), "Node (3D tools through npx, the video runner)", "Install Node 18+ from https://nodejs.org")
 line(bool(shutil.which("ffmpeg")), "ffmpeg (clips for the web, recordings)", "Install ffmpeg: " + ("winget install Gyan.FFmpeg" if WIN else "brew install ffmpeg / apt install ffmpeg"))
 try:
     from PIL import features
@@ -34,7 +34,23 @@ gg = importlib.util.find_spec("google") is not None and importlib.util.find_spec
 line(gg, "google-genai (the Gemini Helium review)", "pip install -r requirements.txt")
 line(bool(shutil.which("npx")), "npx (Lighthouse runs through it, nothing to install)", "Install Node 18+ from https://nodejs.org", optional=True)
 
-print("\nImages (you need one)")
+try:
+    import numpy  # noqa: F401
+    line(True, "numpy (the splat world map)")
+except ImportError:
+    line(False, "numpy (the splat world map)", "pip install -r requirements.txt", optional=True)
+
+print("\n3D worlds and models (Splat Flight, Product Orbit)")
+fal = bool(os.environ.get("FAL_KEY"))
+gm_cli = shutil.which("genmedia")
+line(fal, "fal  FAL_KEY " + ("set: splat worlds ($0.50) and product models ($0.30) work" if fal else "not set"),
+     "3D: make a fal key at https://fal.ai/dashboard/keys and put FAL_KEY=... in " + str(ROOT / ".env")
+     + " (needed for AI splat worlds and GLB models; a phone scan or your own GLB needs no key)", optional=True)
+if gm_cli:
+    print("OK  fal CLI (genmedia) found: it can also run the same endpoints by hand")
+print("..  Free routes need no key: a phone scan (Scaniverse, Polycam) for a splat, your own GLB/CAD export for a product")
+
+print("\nImages (for the image engines and the product photo; you need one)")
 oa = bool(os.environ.get("OPENAI_API_KEY"))
 gm = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
 line(oa, "GPT Image 2.5  OPENAI_API_KEY " + ("set" if oa else "not set"), optional=True)
@@ -74,4 +90,6 @@ if nxt:
     print("Next steps:\n- " + "\n- ".join(nxt))
 else:
     print("Ready. Ask Claude: \"Make a scroll story for <your product, service or idea>\".")
+if not nxt or not fal:
+    print("A free first try (no keys): python scripts/build_world.py --story examples/field-demo/story.json --out field-demo-site, then python scripts/check.py --site field-demo-site --serve")
 print(f"\nKeys file: {ROOT / '.env'}  (copy .env.example to .env). Keys are never printed.")

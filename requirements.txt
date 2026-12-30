@@ -2,4 +2,5 @@
 pillow>=11.3            # AVIF + WebP responsive images (build.py)
 playwright>=1.45        # boards, screenshots, scroll recordings (then: playwright install chromium)
 google-genai>=1.0       # the Gemini Helium review (analyze.py)
-# ffmpeg must be on your PATH (clips for the web, recordings). Lighthouse runs through npx (Node).
+numpy>=1.26             # the splat world map (splat_web.py)
+# ffmpeg must be on your PATH (clips for the web, recordings). Node 18+: Lighthouse, splat-transform and gltf-transform run through npx.

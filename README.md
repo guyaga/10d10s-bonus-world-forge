@@ -1,42 +1,29 @@
-# World Forge: the scroll-story builder
+# World Forge: the scroll is the camera
 
-A Claude Code skill that turns a **product, service or idea into a story told by scrolling**, and puts it on a preview link. You bring the thing; Claude writes 5-8 story beats with you, shows you art directions, makes one consistent world of pictures and short clips, builds a fast scroll-driven page that works on phones first, checks it on three screen sizes, and gives you a Netlify draft link.
+A Claude Code skill that turns a **product, service or idea into an immersive scroll story**: scrolling moves a camera through a world. Walk through a Gaussian-splat place made from one sentence, a few photos or a phone scan; turn a real 3D model of the product in the light; watch a particle field form an idea. Claude guides you like a creative director (the questions a pro asks, a recommendation with a reason, four approval stops), builds a fast page that works on phone, tablet and desktop, checks it on all three, and gives you a Netlify draft link.
 
 ![Cover](cover.jpg)
 
 ## At a glance
 
-- **What it makes:** a one-page scroll story (5-8 beats, phone-first, Hebrew RTL or English) with pinned scenes, parallax layers and optional short clips, checked on three screen sizes and put on a Netlify draft link.
-- **Good for:** telling a product's story by scrolling; explaining a service; an idea or cause page that ends with one action; a launch page where order and motion carry the message.
-- **Models and tools:** GPT Image 2.5 for pictures (default) or Nano Banana 3; Gemini for the layer split and Gemini Helium for the review; GSAP ScrollTrigger; Playwright and Lighthouse for checks; Netlify for the link. Optional video: Seedance 2.6 / 2.5, Kling 4.5 or Happy Wan on Pika, fal or Higgsfield.
-- **What you need:** Python 3.9+, Node 18+, ffmpeg; one image key: `OPENAI_API_KEY` (verified OpenAI organisation) and/or `GEMINI_API_KEY` (billing on); Netlify CLI (`npm i -g netlify-cli`, then `netlify login`). Optional video, one is enough: `PIKA_API_KEY` (Pika has no CLI), fal's CLI (`irm https://genmedia.sh/install.ps1 | iex` on Windows or `curl -fsSL https://genmedia.sh/install | sh`, then `genmedia setup`) or `FAL_KEY`, or Higgsfield (`npm i -g @higgsfield/cli`, then `higgsfield auth login`).
-- **Cost:** about $1.60 for one story with one clip and no re-makes (December 2026 test: directions $0.02, 6 beat pictures $0.14, one layer split $0.14, a 5 s Seedance 2.6 clip $1.27 on Pika), plus a Gemini review per round. A story from stills only costs less. Every paid step prints its price and waits for your yes.
-- **Time:** a first draft link usually takes under an hour, most of it waiting for your approvals at each stop (estimate).
-- **Works with:** brand-kit, landing-page-builder, shoppable-film-site, gpt2-image, nano-banano-pro, seedance, kling, happy-wan.
+- **What it makes:** a one-page 3D scroll story (5-7 beats) in one of five engines: **Splat Flight** (fly through a Gaussian-splat world), **Product Orbit** (a real GLB of the product), **Particle Field** (an idea forming, free), **Depth Layers** (2.5D from pictures) or **Scrubbed Film** (AI video scrubbed by the scroll). English or Hebrew (right to left).
+- **Good for:** a product with a place (made in a workshop, sold in a shop), an object people should want to hold, a service or an idea with nothing to photograph, a launch where the order and the motion carry the message.
+- **How it guides you:** opening questions with defaults and reasons, then four stops: story beats, visual direction, the asset set, the build. A pro checklist runs before you see anything. Your Brand Kit (`brand.json`), photos, scans, GLB files and clips are used first.
+- **Models and tools:** three.js r180, Spark 2.5 (splats), GSAP 3.15 ScrollTrigger, Lenis; fal Mundus (AI splat worlds), Trellis 2 or Hunyuan3D v3 (product models); GPT Image 2.5 or Nano Banana 3 (pictures); Seedance 2.6 / Kling 4.5 (clips, optional); splat-transform and gltf-transform; Playwright and Lighthouse for checks; Netlify for the link.
+- **What you need:** Python 3.9+, Node 18+, ffmpeg. For AI worlds and models a fal key (`FAL_KEY`). For pictures `OPENAI_API_KEY` or `GEMINI_API_KEY`. Netlify CLI for the link. The Particle Field, a phone scan or your own GLB need no key.
+- **Cost:** a Splat Flight story with a product about $0.85 (December 2026 showcase: world $0.50, product model $0.30, product photo $0.01). Particle Field: free. Every paid step prints its price and waits for your yes.
+- **Works on:** phones and tablets get a lighter world and a lifted frame; reduced motion and old devices get still posters; the first paint is a poster, the 3D loads after.
+- **Works with:** brand-kit, taste-skill, gsap, gpt2-image, nano-banano-pro, seedance, kling, landing-page-builder, shoppable-film-site.
 - **Install:** Members: copy the install prompt from the skill's page at guyaga.club. Or by hand: `git clone https://github.com/guyaga/10d10s-bonus-world-forge ~/.claude/skills/10d10s-bonus-world-forge`
-
-## What it makes
-
-- A one-page scroll story: hook, problem or world, turn, reveal, proof, and one call to action at the end.
-- Scenes that the scroll moves: sticky (pinned) scenes, parallax depth from layer splits, text that arrives as you scroll, a picture that opens from a frame to full screen, video scrubbed by the scroll on desktop and played on enter on phones.
-- A separate motion plan for phones (vertical crops, fewer moving layers, shorter pins), no scroll-jacking, reduced-motion support, Hebrew right to left and English.
-- Fast by default: AVIF/WebP at several widths, compressed clips with posters, no layout shift, a budget report on every build.
-- Proof it works: screenshots per beat and a scroll recording at 390×844, 768×1024 and 1440×900, Lighthouse mobile scores, and a Gemini Helium review of the recordings.
-
-Not a landing page (use `landing-page-builder` for a page that converts) and not a shop (use `shoppable-film-site`). Here the order and the motion carry the story.
 
 ## What you need
 
-- **Claude Code**, **Python 3.9+**, **Node 18+** and **ffmpeg**.
-- **One image key** (pay as you go):
-  - `OPENAI_API_KEY` for **GPT Image 2.5** (the default). Needs a verified OpenAI organisation. https://platform.openai.com/api-keys
-  - and/or `GEMINI_API_KEY` for **Nano Banana 3** (the option; also the layer split and the Gemini review). https://aistudio.google.com/apikey, billing on.
-- **Video, optional** (a story works from stills). One provider is enough; each clip shows its price first:
-  - **Pika** (usually cheapest for Seedance 2.6): key from https://dev.pika.art/keys as `PIKA_API_KEY`. Pika has no CLI.
-  - **fal**: official CLI `irm https://genmedia.sh/install.ps1 | iex` (Windows) or `curl -fsSL https://genmedia.sh/install | sh`, then `genmedia setup`. Or a `FAL_KEY`.
-  - **Higgsfield**: `npm i -g @higgsfield/cli`, then `higgsfield auth login` (browser).
-- **Netlify CLI** for the preview link: `npm i -g netlify-cli`, then `netlify login` (browser). Free account is fine.
-- **Typical cost of one story** (real test, December 2026): 2 direction frames $0.02, 6 beat pictures $0.14, one layer split $0.14, a 5-second Seedance 2.6 clip $1.27 on Pika (a Flash draft about $0.35), plus a Gemini review per round. About $1.60 with one clip and no re-makes. Every paid step prints its price and waits for your yes.
+- **Claude Code**, **Python 3.9+**, **Node 18+** (the 3D tools run through `npx`) and **ffmpeg**.
+- **fal** for AI splat worlds ($0.50, draft $0.06) and product models ($0.30): make a key at https://fal.ai/dashboard/keys and put `FAL_KEY=...` in `.env`. The fal CLI also works: `irm https://genmedia.sh/install.ps1 | iex` (Windows) or `curl -fsSL https://genmedia.sh/install | sh`, then `genmedia setup`.
+- **Free routes, no key:** a splat from your phone (Scaniverse is free and exports PLY/SPZ; Polycam exports splats too), a GLB from your CAD tool or Meshy, the Particle Field.
+- **Pictures** (image engines, or a product photo when you have none): `OPENAI_API_KEY` for GPT Image 2.5 (verified organisation) or `GEMINI_API_KEY` for Nano Banana 3.
+- **Video, optional** (Scrubbed Film): Pika key (`PIKA_API_KEY`, no CLI), fal, or Higgsfield (`npm i -g @higgsfield/cli`, `higgsfield auth login`).
+- **Netlify CLI** for the draft link: `npm i -g netlify-cli`, then `netlify login` (a browser opens). Free account is fine.
 
 Keys go in `.env` in the skill folder (copy `.env.example`) or in your environment. The skill never prints them.
 
@@ -48,39 +35,38 @@ Paste this into Claude Code:
 Install the World Forge skill: clone https://github.com/guyaga/10d10s-bonus-world-forge into ~/.claude/skills/10d10s-bonus-world-forge (on Windows: %USERPROFILE%\.claude\skills\10d10s-bonus-world-forge). Then run `pip install -r requirements.txt` and `playwright install chromium` in that folder, copy .env.example to .env, and run `python scripts/doctor.py`. Tell me in plain words what is connected and what I still need to do.
 ```
 
-Already installed? `git pull` in that folder, run `pip install -r requirements.txt` again (Pillow is new), then `python scripts/doctor.py`. Your `.env` keeps working. The old fantasy-world template (`world.html`, `capture.py`) is gone: World Forge now builds scroll stories; old world pages you made still work as they are.
+Already installed? `git pull` in that folder, run `pip install -r requirements.txt` again (numpy is new), then `python scripts/doctor.py`. Your `.env` keeps working, and the picture-and-clip pipeline (`build.py`, `story.json` with scenes) works as before: it is now the Depth Layers and Scrubbed Film engines.
 
 ## First requests to try
 
-- "Make a scroll story for my product: a ceramic coffee dripper that brews in 90 seconds. For home baristas. Feeling: unhurried. Action: pre-order."
-- "Turn my service into a scroll story: bookkeeping for small cafés. Hebrew, right to left."
-- "Scroll story for an idea: why our town should plant shade trees. End with 'sign the petition'."
-- "Show me two art directions first, cheapest settings."
-- "Check the story on a phone and fix what the review finds."
+- "Make a 3D scroll story for my product: a stoneware planter with a 21-day water reservoir, made in a greenhouse. Phone first. Action: reserve."
+- "I have a phone scan of my coffee shop (shop.ply). Fly the visitor from the door to the counter and end on 'book a table'."
+- "Product Orbit for my headphones, here is the GLB. Dark studio, warm light."
+- "A particle story for my app idea: scattered notes become one plan. Free, no keys."
+- "Show me the free field demo first." (`examples/field-demo`)
 
 ## How it works
 
 ```
-brief → story (approve) → art direction (pick one) → visuals per beat (approve) → build → every device → check and fix → draft link
+questions → story (approve) → visual direction (approve) → assets (approve) → build + pro checklist (approve) → draft link
 ```
 
-1. **Brief:** what it is, who it's for, the one feeling, the one action, the language. Brand from your Brand Kit if you have one.
-2. **Story:** 5-8 beats, one line each, what you see and how the scroll moves it. You approve.
-3. **Art direction:** 2-3 key frames with palette and type on one board. You pick one.
-4. **Visuals:** a picture per beat with the chosen frame as reference, a layer split where depth helps, a short clip where motion helps (price first). You approve the set.
-5. **Build:** `scripts/build.py` writes the page from `story.json` (GSAP ScrollTrigger, six scene types).
-6. **Every device:** phone plan, touch, reduced motion, right to left, performance budget.
-7. **Check:** `scripts/check.py` (screenshots, scroll recordings, Lighthouse), `scripts/analyze.py` (Gemini review). Fix, check again.
-8. **Draft link:** `netlify deploy` (a draft). Production only when you say yes.
+1. **Guided opening:** what it is and what is true, where it lives, who opens the link on what, the feeling, the action, what you already have. Claude recommends an engine in one line.
+2. **Story:** 5-7 beats, one line each, what the camera sees and how it moves. You approve.
+3. **Visual direction:** a $0.06 draft world (a 360 panorama of the place) or your scan, the product photo and stage moods, palettes and type. You pick.
+4. **Assets:** the full splat world, a desktop and a phone version with a map of the floor and open space, the product model, a contact sheet of every camera. You approve.
+5. **Build and check:** posters (first paint, reduced motion), the page, three screen sizes with screenshots and scroll recordings, Lighthouse, then a pro checklist. You approve.
+6. **Draft link:** `netlify deploy` (a draft). Production only when you say yes.
 
 ## What's inside
 
-- `SKILL.md`: the flow Claude follows.
-- `references/`: story beat patterns, visuals (directions, consistency, layers, clips), scroll techniques and the `story.json` format, mobile rules, performance budget.
-- `scripts/`: `doctor.py`, `gen_scene.py` (pictures with references, price first), `split_layers.py`, `animate.py` (clips through `video.mjs`), `make_loop.py`, `board.py` (approval boards), `build.py`, `check.py`, `analyze.py`.
-- `templates/`: `story.css` and `story.js`, the scroll-story engine.
-- `video.mjs`, `lib/`, `setup.mjs`, `skill.json`: the shared price-first video runner (Seedance 2.6 / 2.5, Kling 4.5, Happy Wan on Pika, fal or Higgsfield).
-- `examples/tidra/`: the manifests and `story.json` of a test story (an invented smart bottle brand).
+- `SKILL.md`: the guided flow Claude follows.
+- `references/`: `world-engines.md` (the five engines, story.json, finding cameras), `pro-checklist.md`, `story-beats.md`, `visuals.md`, `scroll-techniques.md`, `mobile-rules.md`, `performance-budget.md`.
+- `scripts/` (3D): `new_story.py`, `make_world.py` (splat worlds), `make_model.py` (GLB), `splat_web.py` (web versions and world map), `build_world.py`, `posters.py` (stills and camera probes), `check.py` (three screens, recordings, Lighthouse), `fal_queue.py`.
+- `scripts/` (image engines): `gen_scene.py`, `split_layers.py`, `animate.py`, `make_loop.py`, `board.py`, `build.py`, `analyze.py`, `doctor.py`.
+- `templates/world/`: the 3D runtime (`world.js`, `world.css`) and starter story files; `templates/story.*`: the 2.5D/film runtime.
+- `video.mjs`, `lib/`, `setup.mjs`, `skill.json`: the shared price-first video runner.
+- `examples/verdel/`: the showcase story (an invented planter, Splat Flight + product model); `examples/field-demo/`: a free Particle Field story; `examples/tidra/`: an image-engine story.
 
 Part of the Sparta video pack.
 
